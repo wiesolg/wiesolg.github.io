@@ -18,14 +18,140 @@
 <section class="common" id="informacje"><details><summary>Instalacja i aktualizacje</summary><ol><li>Pobierz podpisany APK odpowiedniej aplikacji.</li><li>Otwórz plik na telefonie. Jeżeli Android poprosi o zezwolenie na instalację z przeglądarki, sprawdź pochodzenie pliku i zezwól tylko na czas instalacji.</li><li>Przed aktualizacją wykonaj kopię zapasową. Nie odinstalowuj poprzedniej wersji, jeśli aktualizacja ma zachować dane.</li><li>Po instalacji możesz cofnąć zezwolenie na instalowanie z tego źródła. Nie wyłączaj Google Play Protect.</li></ol></details><details><summary>O pobraniach, prywatności i wsparciu</summary><p>Strona pobiera informacje o aktualnych wydaniach i zbiorcze liczby pobrań z publicznego API GitHub. Liczniki dotyczą pliku APK danej wersji, nie liczby użytkowników czy instalacji. Strona nie ma własnych trackerów ani reklam. Komentowanie wymaga konta GitHub. Wsparcie przez Stripe jest dobrowolne i nie warunkuje dostępu do aplikacji.</p></details><p class="contact" id="kontakt"><strong>Kontakt:</strong> <a href="mailto:wieslaw.motyka.wm@gmail.com">wieslaw.motyka.wm@gmail.com</a> · Nie przesyłaj prywatnych danych ani kopii baz.</p></section></main><footer><div class="wrap"><span>WM Apps</span><a href="#start">Powrót na górę</a></div></footer>
 <script>
 'use strict';
-const REPO='https://github.com/wiesolg/wiesolg.github.io';
-const API='https://api.github.com/repos/wiesolg/wiesolg.github.io/releases';
-const APPS=[{id:'majster',prefix:'majsterwycena-v',base:'MajsterWycena',label:'MajsterWycenę'},{id:'budzet',prefix:'budzet-domowy-v',base:'Budzet_Domowy',label:'Budżet Domowy'},{id:'zapasy',prefix:'domowe-zapasy-v',base:'Domowe_Zapasy',label:'Domowe Zapasy'}];
-function versionParts(tag,prefix){if(typeof tag!=='string'||!tag.startsWith(prefix))return null;const v=tag.slice(prefix.length);if(!/^\d+\.\d+\.\d+$/.test(v))return null;const parts=v.split('.').map(Number);return parts.every(Number.isSafeInteger)?{v,parts}:null;}
-function compareVersions(a,b){for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]>b[i]?1:-1;}return 0;}
-function selectRelease(releases,app){let best=null;for(const r of releases){if(!r||r.draft||r.prerelease||!Array.isArray(r.assets))continue;const version=versionParts(r.tag_name,app.prefix);if(!version)continue;const apkName=app.base+'-'+version.v+'.apk';const apk=r.assets.find(a=>a&&a.name===apkName&&a.state==='uploaded');if(!apk)continue;const hashName=app.base+'-'+version.v+'.sha256.txt';const hash=r.assets.find(a=>a&&a.name===hashName&&a.state==='uploaded');if(!best||compareVersions(version.parts,best.version.parts)>0)best={version,tag:r.tag_name,apk,hash};}return best;}
-function displayRelease(app,release){const el=id=>document.getElementById(app.id+'-'+id);const {version,tag,apk,hash}=release;const base=REPO+'/releases/download/'+encodeURIComponent(tag)+'/';el('version').textContent='Android · wersja '+version.v+' · bezpłatna';el('count').textContent=Number.isSafeInteger(apk.download_count)&&apk.download_count>=0?apk.download_count.toLocaleString('pl-PL'):'–';el('size').textContent=Number.isFinite(apk.size)&&apk.size>0?'APK · '+(apk.size/1048576).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB':'APK';el('download').href=base+encodeURIComponent(apk.name);el('download').textContent='Pobierz '+app.label+' '+version.v;el('download').classList.remove('pending');el('download').removeAttribute('aria-disabled');el('release').classList.remove('disabled');el('release').removeAttribute('aria-disabled');el('release').href=REPO+'/releases/tag/'+encodeURIComponent(tag);if(hash){el('hash').href=base+encodeURIComponent(hash.name);el('hash').classList.remove('disabled');el('hash').removeAttribute('aria-disabled');}else{el('hash').removeAttribute('href');el('hash').classList.add('disabled');el('hash').setAttribute('aria-disabled','true');}el('status').textContent='Podpisany instalator Android';}
-function unavailable(app,failed){const el=id=>document.getElementById(app.id+'-'+id);el('count').textContent='–';if(app.id==='zapasy'){el('status').textContent=failed?'Nie można sprawdzić dostępności instalatora. Spróbuj ponownie później.':'Instalator nie został jeszcze opublikowany.';el('download').removeAttribute('href');el('download').classList.add('pending');el('download').setAttribute('aria-disabled','true');el('download').textContent='Pobieranie w przygotowaniu';el('release').removeAttribute('href');el('release').classList.add('disabled');el('release').setAttribute('aria-disabled','true');}else if(app.id==='majster'){el('status').textContent='Nie można odczytać bieżącej wersji. Dostępny znany instalator 1.0.0.';}else{el('status').textContent=failed?'Nie można sprawdzić wydania. Zobacz wydania na GitHub.':'Brak opublikowanego instalatora dla tej aplikacji.';el('download').href=REPO+'/releases';el('download').textContent='Zobacz wydania na GitHub';el('release').href=REPO+'/releases';}}
-async function loadReleases(){let all=[];try{for(let page=1;page<=10;page++){const res=await fetch(API+'?per_page=100&page='+page,{headers:{Accept:'application/vnd.github+json'},credentials:'omit',cache:'no-store'});if(!res.ok)throw Error('GitHub API unavailable');const batch=await res.json();if(!Array.isArray(batch))throw Error('Invalid response');all=all.concat(batch);if(batch.length<100)break;}for(const app of APPS){const release=selectRelease(all,app);if(release)displayRelease(app,release);else unavailable(app,false);}}catch(e){APPS.forEach(app=>unavailable(app,true));}}
+
+const REPO = 'https://github.com/wiesolg/wiesolg.github.io';
+const API = 'https://api.github.com/repos/wiesolg/wiesolg.github.io/releases';
+
+const APPS = [
+  {id:'majster', prefix:'majsterwycena-v', base:'MajsterWycena', label:'MajsterWycenę'},
+  {id:'budzet', prefix:'budzet-domowy-v', base:'Budzet_Domowy', label:'Budżet Domowy'},
+  {id:'zapasy', prefix:'domowe-zapasy-v', base:'Domowe_Zapasy', label:'Domowe Zapasy'}
+];
+
+function versionParts(tag,prefix) {
+  if(typeof tag !== 'string' || !tag.startsWith(prefix)) return null;
+  const v = tag.slice(prefix.length);
+  if(!/^\d+\.\d+\.\d+$/.test(v)) return null;
+  return {v,parts:v.split('.').map(Number)};
+}
+
+function compareVersions(a,b) {
+  for(let i=0;i<3;i++) {
+    if(a[i]!==b[i]) return a[i]>b[i]?1:-1;
+  }
+  return 0;
+}
+
+function selectRelease(releases,app) {
+  let best=null;
+
+  for(const r of releases) {
+    if(!r || r.draft || r.prerelease || !Array.isArray(r.assets)) continue;
+
+    const version=versionParts(r.tag_name,app.prefix);
+    if(!version) continue;
+
+    const names=[
+      app.base+'-'+version.v+'.apk',
+      app.base+'_'+version.v+'.apk'
+    ];
+
+    const apk=r.assets.find(a=>a && names.includes(a.name) && a.state==='uploaded');
+    if(!apk) continue;
+
+    const hashNames=[
+      app.base+'-'+version.v+'.sha256.txt',
+      app.base+'_'+version.v+'.sha256.txt'
+    ];
+
+    const hash=r.assets.find(a=>a && hashNames.includes(a.name) && a.state==='uploaded');
+
+    if(!best || compareVersions(version.parts,best.version.parts)>0) {
+      best={version,tag:r.tag_name,apk,hash};
+    }
+  }
+
+  return best;
+}
+
+function displayRelease(app,release) {
+  const el=id=>document.getElementById(app.id+'-'+id);
+  const {version,tag,apk,hash}=release;
+  const base=REPO+'/releases/download/'+encodeURIComponent(tag)+'/';
+
+  el('version').textContent='Android · wersja '+version.v+' · bezpłatna';
+  el('count').textContent=Number.isSafeInteger(apk.download_count)?apk.download_count.toLocaleString('pl-PL'):'–';
+  el('size').textContent=apk.size?'APK · '+(apk.size/1048576).toFixed(1)+' MB':'APK';
+
+  el('download').href=base+encodeURIComponent(apk.name);
+  el('download').textContent='Pobierz '+app.label+' '+version.v;
+  el('download').classList.remove('pending');
+  el('download').removeAttribute('aria-disabled');
+
+  el('release').href=REPO+'/releases/tag/'+encodeURIComponent(tag);
+  el('release').classList.remove('disabled');
+  el('release').removeAttribute('aria-disabled');
+
+  if(hash) {
+    el('hash').href=base+encodeURIComponent(hash.name);
+    el('hash').classList.remove('disabled');
+    el('hash').removeAttribute('aria-disabled');
+  } else {
+    el('hash').removeAttribute('href');
+    el('hash').classList.add('disabled');
+    el('hash').setAttribute('aria-disabled','true');
+  }
+
+  el('status').textContent='Podpisany instalator Android';
+}
+
+function unavailable(app) {
+  const el=id=>document.getElementById(app.id+'-'+id);
+
+  if(app.id==='zapasy') {
+    displayRelease(app,{
+      version:{v:'0.2.5',parts:[0,2,5]},
+      tag:'domowe-zapasy-v0.2.5',
+      apk:{name:'Domowe_Zapasy_0.2.5.apk'},
+      hash:{name:'Domowe_Zapasy_0.2.5.sha256.txt'}
+    });
+    el('status').textContent='Ostatnie znane wydanie · APK dostępny';
+  } else if(app.id==='majster') {
+    el('status').textContent='Dostępny znany instalator 1.0.0.';
+  } else {
+    el('download').href=REPO+'/releases';
+    el('download').textContent='Zobacz wydania na GitHub';
+    el('status').textContent='Nie można odczytać bieżącej wersji.';
+  }
+}
+
+async function loadReleases() {
+  APPS.forEach(app=>unavailable(app));
+
+  try {
+    let all=[];
+
+    for(let page=1;page<=10;page++) {
+      const res=await fetch(API+'?per_page=100&page='+page);
+      if(!res.ok) throw Error('GitHub API unavailable');
+      const batch=await res.json();
+      if(!Array.isArray(batch)) throw Error('Invalid response');
+      all=all.concat(batch);
+      if(batch.length<100) break;
+    }
+
+    for(const app of APPS) {
+      const release=selectRelease(all,app);
+      if(release) {
+        if(app.id==='zapasy' &&
+           compareVersions(release.version.parts,[0,2,5])<0) continue;
+        displayRelease(app,release);
+      }
+    }
+  } catch(e) {
+    // Zachowaj dostępne linki zapasowe.
+  }
+}
+
 loadReleases();
 </script></body></html>
