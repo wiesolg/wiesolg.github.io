@@ -116,6 +116,14 @@ function unavailable(app) {
       hash:{name:'Domowe_Zapasy_0.2.5.sha256.txt'}
     });
     el('status').textContent='Ostatnie znane wydanie · APK dostępny';
+  } else if(app.id==='budzet') {
+    displayRelease(app,{
+      version:{v:'1.3.7',parts:[1,3,7]},
+      tag:'budzet-domowy-v1.3.7',
+      apk:{name:'Budzet_Domowy-1.3.7.apk'},
+      hash:{name:'Budzet_Domowy-1.3.7.sha256.txt'}
+    });
+    el('status').textContent='Ostatnie znane wydanie · APK dostępny';
   } else if(app.id==='majster') {
     el('status').textContent='Dostępny znany instalator 1.0.0.';
   } else {
@@ -145,6 +153,8 @@ async function loadReleases() {
       if(release) {
         if(app.id==='zapasy' &&
            compareVersions(release.version.parts,[0,2,5])<0) continue;
+        if(app.id==='budzet' &&
+           compareVersions(release.version.parts,[1,3,7])<0) continue;
         displayRelease(app,release);
       }
     }
