@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Informacja o prywatności aplikacji Domowe Zapasy – WM Apps.">
+<title>Domowe Zapasy – Polityka prywatności | WM Apps</title>
+<style>
+:root{color-scheme:light;--ink:#243244;--muted:#516371;--line:#dce3e8;--bg:#f4f6f7;--paper:#fff;--accent:#1e293b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#355b79;text-underline-offset:3px;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #477898;outline-offset:3px}.wrap{max-width:920px;margin:auto;padding-inline:24px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:68px;flex-wrap:wrap}.brand{font-size:22px;font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.7px}.brand span{color:#355b79}main{padding-block:26px 34px}article{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #253b5008;padding:clamp(20px,4vw,36px)}h1{font-size:clamp(25px,4vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.5px}h2{font-size:19px;line-height:1.35;color:var(--accent);margin:28px 0 8px}p,ul{margin:8px 0 12px}.meta{font-size:14px;color:var(--muted)}.lead{background:#fff6e3;border-left:4px solid #f59e0b;border-radius:8px;padding:13px 15px;margin-top:20px}li{margin:5px 0}footer{border-top:1px solid var(--line);background:#fff;padding:17px 0;font-size:13px;color:var(--muted)}@media(max-width:480px){.wrap{padding-inline:16px}.nav{padding-block:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./">WM<span> Apps</span></a><a href="./#aplikacje">Wszystkie aplikacje</a></div></header>
+<main class="wrap">
+<article>
+<h1>Polityka prywatności – Domowe Zapasy</h1>
+<p class="meta">Informacja dla wersji 0.2.2 · 1 stycznia 2027 r.</p>
+<p class="lead"><strong>Możesz korzystać z aplikacji bez obowiązkowego konta i logowania.</strong> Lista zakupów oraz domowe zapasy w trybie lokalnym są zapisywane na urządzeniu. Udostępnianie ich rodzinie jest dobrowolne.</p>
+
+<h2>1. Wydawca i kontakt</h2>
+<p>Wydawca i kontakt w sprawach prywatności: WM Apps, <a href="mailto:wieslaw.motyka.wm@gmail.com">wieslaw.motyka.wm@gmail.com</a>. Nie przesyłaj pocztą kluczy, kodów zaproszeń ani pełnych kopii bazy danych.</p>
+
+<h2>2. Dane w trybie lokalnym</h2>
+<p>Aplikacja zapisuje m.in. nazwy produktów, ilości, kategorie, lokalizacje przechowywania, terminy przydatności, kody kreskowe oraz listę zakupów. Dane te są przechowywane w lokalnej bazie SQLite. Tryb lokalny nie wymaga udostępniania listy rodzinnej ani tworzenia anonimowego konta w Supabase.</p>
+<p>Jeżeli zapiszesz lub udostępnisz kopię zapasową, jej dalsze przechowywanie zależy od wybranej przez Ciebie lokalizacji lub usługi. Niezależnie od aplikacji, system Android może wykonywać kopie danych zgodnie z ustawieniami systemowymi.</p>
+
+<h2>3. Dobrowolny tryb rodzinny</h2>
+<p>Dołączenie do rodziny wymaga ważnego zaproszenia od jej administratora. Aplikacja tworzy w tle anonimową sesję Supabase; nie wymaga adresu e-mail ani hasła domownika. W bazie mogą być zapisywane imię lub pseudonim podany przez domownika, identyfikator techniczny konta i rodziny, rola, informacje o zaproszeniu oraz wspólna lista zakupów i zapasów. Kod zaproszenia jest weryfikowany za pomocą skrótu kryptograficznego.</p>
+<p>Dane wspólne są dostępne dla uprawnionych osób z tej rodziny. Administrator zarządza zaproszeniami i członkami. Nie udostępniaj kodu QR osobom nieuprawnionym. Samo odinstalowanie aplikacji nie usuwa automatycznie danych z serwera i może spowodować utratę anonimowej sesji.</p>
+<p>Synchronizacja wykorzystuje usługę Supabase i wymaga internetu. Dostawca może przetwarzać dane techniczne połączenia, takie jak adres IP, czas żądania i logi. Informacje o dostawcy: <a href="https://supabase.com/privacy">polityka prywatności Supabase</a> oraz <a href="https://supabase.com/docs/guides/security/gdpr-compliance">informacje o ochronie danych</a>.</p>
+
+<h2>4. Aparat, zdjęcia i kody kreskowe</h2>
+<p>Aparat służy do skanowania kodów kreskowych, kodów QR zaproszeń i robienia zdjęć produktów. Możesz również wybrać zdjęcie z urządzenia. Analiza zdjęcia i rozpoznawanie tekstu wykorzystują Google ML Kit na urządzeniu. Zdjęcia nie są przesyłane do serwera WM Apps ani do wspólnej bazy w ramach rozpoznawania produktów. Dostęp do aparatu i zdjęć jest potrzebny tylko do wybranych funkcji, a pozwolenia możesz zmieniać w ustawieniach Androida.</p>
+<p>Podczas internetowego wyszukiwania produktu według kodu kreskowego aplikacja wysyła kod do <a href="https://world.openfoodfacts.org/">Open Food Facts</a> i pobiera dostępną nazwę produktu. Usługa może otrzymać adres IP i inne informacje techniczne żądania. Aplikacja nie wysyła w tym zapytaniu imienia, zdjęcia ani rodzinnej listy. Gdy wyszukanie nie jest możliwe, nazwę można wpisać ręcznie. Dane Open Food Facts są udostępniane na licencji ODbL.</p>
+
+<h2>5. Cele przetwarzania i odbiorcy</h2>
+<p>Dane są wykorzystywane do prowadzenia listy zakupów i zapasów, realizowania wybranej przez użytkownika synchronizacji rodzinnej, weryfikacji zaproszeń, zapewnienia bezpieczeństwa usługi oraz obsługi zgłoszeń. Jeżeli stosuje się RODO, przetwarzanie związane z realizacją wybranej usługi opiera się na art. 6 ust. 1 lit. b RODO, a zabezpieczenia i obsługa zgłoszeń – na uzasadnionym interesie administratora (art. 6 ust. 1 lit. f RODO), w zakresie, w jakim są niezbędne do tych celów.</p>
+<p>Odbiorcami danych w zakresie odpowiednim do funkcji są uprawnieni domownicy, Supabase (synchronizacja) oraz Open Food Facts (wyszukiwanie produktu). Infrastruktura usług zewnętrznych i ich logi mogą podlegać zasadom oraz lokalizacjom przetwarzania opisanym przez dostawców. Aplikacja nie prowadzi własnego profilowania reklamowego i nie wymaga opłat.</p>
+
+<h2>6. Przechowywanie i usuwanie danych</h2>
+<p>Dane lokalne pozostają na urządzeniu do ich usunięcia lub usunięcia danych aplikacji. Dane wspólne pozostają w bazie do usunięcia z listy albo zakończenia i usunięcia wspólnej przestrzeni; anonimowe identyfikatory kont i dane administracyjne mogą pozostać po opuszczeniu rodziny, jeśli nie zostaną osobno usunięte. Możesz zwrócić się do wydawcy o usunięcie zbędnego konta lub danych, z uwzględnieniem praw pozostałych domowników. Dane kontaktowe ze zgłoszeń i techniczne logi są przechowywane przez czas potrzebny do obsługi zgłoszeń, bezpieczeństwa oraz wykonania obowiązków prawnych.</p>
+<p>Jeśli chcesz usunąć dane lub odzyskać uprawnienia rodzinne po zmianie telefonu, skontaktuj się z wydawcą. W celu ochrony danych konieczne może być potwierdzenie uprawnień do danej rodziny.</p>
+
+<h2>7. Twoje prawa</h2>
+<p>W zakresie, w jakim zastosowanie ma RODO, możesz żądać dostępu do danych, sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia danych oraz wnieść sprzeciw wobec przetwarzania na podstawie uzasadnionego interesu. Skargę można złożyć do Prezesa Urzędu Ochrony Danych Osobowych: <a href="https://uodo.gov.pl/">uodo.gov.pl</a>.</p>
+<p>Podanie danych do trybu rodzinnego jest dobrowolne; bez ważnego zaproszenia synchronizacja nie jest dostępna, ale nadal można korzystać z trybu lokalnego.</p>
+
+<h2>8. Strona WM Apps i pobieranie aplikacji</h2>
+<p>Instalatory są udostępniane przez GitHub. Serwis może rejestrować techniczne dane pobrania i połączenia. Strona WM Apps wyświetla informacje o wydaniach i zbiorcze liczby pobrań z publicznego API GitHub. Dobrowolne wsparcie przez Stripe nie jest warunkiem korzystania z aplikacji.</p>
+<p><a href="./#aplikacje">Powrót do aplikacji WM Apps</a></p>
+</article>
+</main>
+<footer><div class="wrap">WM Apps · Domowe Zapasy</div></footer>
+</body>
+</html>
